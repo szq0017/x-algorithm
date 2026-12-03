@@ -3,8 +3,8 @@
   "upstream": "xai-org/x-algorithm",
   "automation_branch": "monitoring",
   "watched_branch": "main",
-  "last_analyzed_sha": "52d45989090e63992ba04e4f6cfccd73bf8cc05c",
-  "last_analyzed_at": "2026-11-26",
+  "last_analyzed_sha": "134239ebb5283c0bc824e76800ceb1e2a0a092ec",
+  "last_analyzed_at": "2026-12-03",
   "baseline_report": "reports/2026-07-20-baseline.md",
   "note": "last_analyzed_sha is the commit the most recent report was generated against. The monitoring Routine compares origin/<watched_branch> against this value and, on change, produces a new report then advances this SHA.",
   "history": [
@@ -392,6 +392,13 @@
       "to_sha": "52d45989090e63992ba04e4f6cfccd73bf8cc05c",
       "report": "reports/2026-11-26.md",
       "headline": "フラグなし即時2件(75ファイル、+12433/-256): (1)自動制裁に「招待された返信」免除を新設=親投稿の本文中にタイプされた@メンションに返信者が含まれれば、投稿単位の自動処置をスキップ(返信時の自動プレフィックスは不算入、親投稿の読み取り失敗/3秒タイムアウト時もスキップ=フェイルオープン、フォロワー数上限が優先、ユーザー単位処置は対象外); (2)grox live-cluster代表投稿のenforce対象からSpamPromotesClicks/SpamPromotesRepliesを除外(Sharesは対象のまま)=誘導系は制裁からランキング減点へ移行。既定OFF: ユーザー単位の行動バイアス除去xai-user-debias新設(6行動+滞在、clip_logit=1.0でオッズ約2.7倍以内)、動画完走ヘッドIsVideoCompleted(閾値p=0.35+1.05/(1+(d/50)^2)、短尺はループ必須・長尺は約35%、重み0)、通知カウント6種の履歴特徴量化、人気動画ソースの配信実装(カルーセル専用・本線には出ない)、ブラックフライデーGrokbotフレーム(slot3・×不可・置換型)。即時の小変更: Under the Hoodトレースを可視リクエスト限定に(+ユーザー上限機構は既定OFF)、is_reply_width判定の修正(幅広モデルでエンゲージ数が正しく入る)。インフラ: チェックポイント配信制御(follow/hold/canary/rolling、約7000行)、滞在時間のEGMN損失、教師キャッシュTTL 50分→3時間"
+    },
+    {
+      "date": "2026-12-03",
+      "from_sha": "52d45989090e63992ba04e4f6cfccd73bf8cc05c",
+      "to_sha": "134239ebb5283c0bc824e76800ceb1e2a0a092ec",
+      "report": "reports/2026-12-03.md",
+      "headline": "108ファイル(+5787/-625)。即時有効4件: (1)投稿単位の「興味なし/通報/共有/クリック/滞在時間6段階」+著者単位の反応カウントが既定ONでモデル入力に追加(TweetInfoフィールド50-77); (2)端末状態6項目(電池/充電/明るさ/動画ミュート/音量/音声出力先)がフラグなしでモデル入力に追加; (3)ミュート相手からの通知がフォロー中でも落ちるようになった(通知レベルのフォロー例外を撤廃、フラグなし); (4)興味なし重み -53.07→-55.72、履歴集約方式をDENSE_WITH_LONG_DWELL_HOME_EXCURSION_ALL_COVEREDへ切替(実体は非公開・要確認)。既定OFFの大型新機構2件: negativity_demotion=フォロー外でリポスト/いいね比>0.07(いいね50件以上)またはリンク開封予測>上位35件中央値の1.5倍ならスコア×0.3; content_dedup=同一元投稿/同一メディアID/同一MD5を上位から1件だけ残して除外。その他: Grokの感情判定(doom/outrage/neutral/uplifting)が本番稼働しNegativeSentimentラベルをランカーまで配管(スコア未反映); 動画完走スコアを配信接続(31秒超限定・重み0); 誘導ラベル送信が既定ON(ゼロ化処理は依然OFF); IAS審査ラベルのscoreをGARMカテゴリ(0-3、範囲外は4)に差替; スパム判定がGemmaから専用分岐(deluxe-4.1-fast)へ; 成人向け審査がカード内動画も対象に; 広告にタイムゾーン名を送信; Under the Hood設定ページ新設(可視性レポート+トレースは要アカウント1年以上・回数制限); 動画カルーセル「もっと見ない」72時間(既定OFF); 新規ユーザー向けフィルタが通報数/興味なし数とper_view・per_favの多条件式に(既定OFF); 学習側は動画完走率履歴のマスクを3秒→センチネル比較に緩和(冒頭離脱が負信号として学習される)。自動制裁は観測性のみ"
     }
   ]
 }
