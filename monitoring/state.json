@@ -3,8 +3,8 @@
   "upstream": "xai-org/x-algorithm",
   "automation_branch": "monitoring",
   "watched_branch": "main",
-  "last_analyzed_sha": "134239ebb5283c0bc824e76800ceb1e2a0a092ec",
-  "last_analyzed_at": "2026-12-03",
+  "last_analyzed_sha": "f8902ae4badffed982cf2fabc7fbbf27123c8a96",
+  "last_analyzed_at": "2026-12-04",
   "baseline_report": "reports/2026-07-20-baseline.md",
   "note": "last_analyzed_sha is the commit the most recent report was generated against. The monitoring Routine compares origin/<watched_branch> against this value and, on change, produces a new report then advances this SHA.",
   "history": [
@@ -399,6 +399,13 @@
       "to_sha": "134239ebb5283c0bc824e76800ceb1e2a0a092ec",
       "report": "reports/2026-12-03.md",
       "headline": "108ファイル(+5787/-625)。即時有効4件: (1)投稿単位の「興味なし/通報/共有/クリック/滞在時間6段階」+著者単位の反応カウントが既定ONでモデル入力に追加(TweetInfoフィールド50-77); (2)端末状態6項目(電池/充電/明るさ/動画ミュート/音量/音声出力先)がフラグなしでモデル入力に追加; (3)ミュート相手からの通知がフォロー中でも落ちるようになった(通知レベルのフォロー例外を撤廃、フラグなし); (4)興味なし重み -53.07→-55.72、履歴集約方式をDENSE_WITH_LONG_DWELL_HOME_EXCURSION_ALL_COVEREDへ切替(実体は非公開・要確認)。既定OFFの大型新機構2件: negativity_demotion=フォロー外でリポスト/いいね比>0.07(いいね50件以上)またはリンク開封予測>上位35件中央値の1.5倍ならスコア×0.3; content_dedup=同一元投稿/同一メディアID/同一MD5を上位から1件だけ残して除外。その他: Grokの感情判定(doom/outrage/neutral/uplifting)が本番稼働しNegativeSentimentラベルをランカーまで配管(スコア未反映); 動画完走スコアを配信接続(31秒超限定・重み0); 誘導ラベル送信が既定ON(ゼロ化処理は依然OFF); IAS審査ラベルのscoreをGARMカテゴリ(0-3、範囲外は4)に差替; スパム判定がGemmaから専用分岐(deluxe-4.1-fast)へ; 成人向け審査がカード内動画も対象に; 広告にタイムゾーン名を送信; Under the Hood設定ページ新設(可視性レポート+トレースは要アカウント1年以上・回数制限); 動画カルーセル「もっと見ない」72時間(既定OFF); 新規ユーザー向けフィルタが通報数/興味なし数とper_view・per_favの多条件式に(既定OFF); 学習側は動画完走率履歴のマスクを3秒→センチネル比較に緩和(冒頭離脱が負信号として学習される)。自動制裁は観測性のみ"
+    },
+    {
+      "date": "2026-12-04",
+      "from_sha": "134239ebb5283c0bc824e76800ceb1e2a0a092ec",
+      "to_sha": "f8902ae4badffed982cf2fabc7fbbf27123c8a96",
+      "report": "reports/2026-12-04.md",
+      "headline": "134ファイル(+9486/-1911)、うち可視性フィルタが59ファイルで安全性・法令対応寄りの日。即時有効3件: (1)著者コールドスタート枠(フォロワー少数の新人投稿を1件だけ上位へ強制挿入)の適格条件に「投稿言語が閲覧者の理解言語に含まれること」が追加、既定ON(EnableViewerColdStart=true, param.rs:787)。言語コード無しの投稿は素通り、別名表でen-gb/eo/ga/hr/sq→en等に統合(author_cold_start.rs:103-128,356-362)、新規水和器UnderstoodLanguagesQueryHydratorがStratoから取得・失敗時はフェイルオープン; (2)PROMOTES_REPLIES/SHARES/CLICKSの3ラベルがUnder the Hoodの公開説明に追加(underTheHoodLabels.strato:105-119)=リプ/シェア/クリック誘導で稼いだ当該エンゲージメントの予測値だけがランキングから除外される旨の公式開示。減点実装自体はvm_ranker_engagement_labels.rs:16-28に既存で、今回の変更は開示のみ; (3)abuse-enforcement-serviceの免除条項にInvitedReply::RepliedTo追加(invited_reply.rs:46-51, safety_checks.rs:213)=親投稿が他人の自分宛てリプライなら自動スパム判定をスキップ(自己返信は除外)。可視性フィルタの整理: 新規アカウント向けSOFT_NSFW自動非表示を完全撤廃(SOFT_NSFW_NEW_USER_DROP/ViewerIsNewAccount/soft_nsfw.yml削除)、代わりに国別のREGULATED_GOODS_GAMBLINGドロップをホーム+おすすめに新設(tweet_rules.rs:271, levels.rs:334/:368, 新DropReason::LocalLawsWithheld)。既定OFF(viewer.rs:424)でRuleSwitch機構を汎用化し、閲覧者のuser_rolesもフィーチャースイッチ判定材料に追加(社内先行投入が可能)。テスト例示は[country eq ID]と[user_role contains employee]だが本番設定は要確認。引用パスにserveモード追加(quote.rs:15, config.rs:128)=引用元が非表示でも外側を残して引用部分だけ差し替える処理が本番反映可能に(既定off)、実行も非同期spawn/32件上限からリクエスト内同期に変更。リプライ欄ランキングの材料がJSON文字列から型付きproto項目に昇格(ReplyRankingContext/ReplyCandidateFeatures: 通報・ブロック・ミュート数、grox_score_x100、元投稿者のいいね、元投稿者のフォロー関係、認証バッジ種別)。値の符号化は従来と同一。既定OFF・学習ログのみ: 没入型(縦型動画)の再生50/95/完走+滞在7段階など17項目(candidate.rs:34-51, 既定false param.rs:1120, 書き込みはphoenix_request_cache_side_effectのみ); フォロー一覧の安定サンプル(既定0件、配信要求には入らないことをテストで保証)。学習側(既定OFFまたは重み0): 否定的操作があった投稿の連続値ラベル(滞在時間等)を0化するzero_label_on_negative_feedback; 秒数系の重み付き交差エントロピー損失4種(プロフィール訪問秒/クリック後滞在/広告動画視聴秒/広告動画完走比); CandidateSetBlockによる候補セット相互注意+未配信候補(unservedCandidateSeq)のサンプリング学習; 検索のLLM蒸留(LLM_JUDGE_RELEVANT_TO_SEARCH/DISTILLED_FEEDBACK)と著者ハンドル完全一致・表示名重なり度・投稿NSFWラベル・isReply/hasMedia/hasVideo特徴。その他: VMRankerContinuousIndices(モデル連続値のvm-ranker転送、既定空)、vm-ranker実験クラスタExperiment9追加、可視性関連の指標名をvf_*に統一、vf_rpc.rs新設でRPC共通化、vm-ranker設定同期にgit 120秒タイムアウト+staging rename、abuse-enforcement-serviceにAISタイムアウト/プール/リトライ設定群を追加。"
     }
   ]
 }
