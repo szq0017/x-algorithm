@@ -3,8 +3,8 @@
   "upstream": "xai-org/x-algorithm",
   "automation_branch": "monitoring",
   "watched_branch": "main",
-  "last_analyzed_sha": "e19d150d054046b0df526ebd21ac50d818167626",
-  "last_analyzed_at": "2026-12-06",
+  "last_analyzed_sha": "c0101e4d732a6dd950a7eddcb428405a01565365",
+  "last_analyzed_at": "2026-12-09",
   "baseline_report": "reports/2026-07-20-baseline.md",
   "note": "last_analyzed_sha is the commit the most recent report was generated against. The monitoring Routine compares origin/<watched_branch> against this value and, on change, produces a new report then advances this SHA.",
   "history": [
@@ -420,6 +420,13 @@
       "to_sha": "e19d150d054046b0df526ebd21ac50d818167626",
       "report": "reports/2026-12-06.md",
       "headline": "vm-ranker/params.rs が本日から本番フィーチャースイッチの自動同期対象に(vm-ranker/params.rs:1 に同期ヘッダ新設、README も「vm-ranker はスコア計算+並べ替えの両方」に改訂)。差分に並ぶ重みの数字変化(fav 0.5→0.708, video_open 0.07→0.0, click 0.3→0.274, share 2.0→2.118, cont_dwell 0.004→0.0075, video_continuation 0.0→0.005, profile_visit_secs 0.0→0.01, post_unexplored 0.02→0.015 かつ OON 含むに, not_interested -47.52→-55.72)は本番変更ではなく手書き既定値の是正——同じ値は既に home-mixer/params/param.rs:485 等に前回SHA時点で存在。vm-ranker 固有スイッチの本番値が初開示: ユーザー・デバイアスが ON・alpha 1.0(全面置換)・対象8ヘッド(fav,reply,retweet,quote,click,share,share_copylink,share_dm)・clip 2.0→1.0・モデル鮮度上限 3600→86400秒(vm-ranker/params.rs:364-404、計算は xai-user-debias/src/lib.rs:17-21、適用は debias.rs:212-234、重み付け合計の前段)、ComputeValueModel が ON(:302)、DPP が ON(:308)。DPP スライディング窓は窓サイズ0のまま無効(:332)で half_distance 2.5/sid_lambda 0.5 は不活性。動画完走率が独立加点から video_continuation 項への乗算 ×(1+完走重み×完走率) に構造変更(xai-value-model/scoring.rs:128-136,:212-218、項数31→30、positive_sum からも除外 weights.rs:59-80)——ただし完走重み既定 0.0 で現状不活性。悪用判定の「呼ばれた返信」免除を拡張: Quoted と ThreadOwner を追加し(invited-core/src/lib.rs:44-50,:138-154)、投稿単位からアカウント単位の処分にも適用(safety_checks.rs:247-249)、根拠返信が1件でも該当すれば処分ごとスキップ(invited_reply.rs:410-420)、確認不能も免除側、根拠上限64件超も免除側、フィーチャースイッチなしの常時ON(safety_checks.rs:166-187)。新規フィルタ OrganicSameAuthorAdFilter(既定OFF): 同一レスポンスに広告主のオーガニック投稿/リポスト元/スレッド祖先があればその広告を除去し For You/Following/ランク付きFollowing に組込。縦型動画カルーセルの無視ベース抑制を新設(既定無効、しきい値0)、video_carousel_hidden の合成を上書きから論理和に修正。EnableImmersiveEngagementCounts が ON で動画候補に投稿/著者エンゲージメント実数を供給。インフラ: 記事メディア判定を2カラム→1特徴に統合(意味は同じOR)、ソーシャルグラフにヘッジ(20ms・予算5%)、証明書IDキャッシュ、安全性ラベルキャッシュを cache/envelope/invalidator/shadow に分割し無効化処理(30秒後再試行)を新設(TTL 24h/1h は不変)、安全性ラベル応答の protobuf 手書きエンコード。"
+    },
+    {
+      "date": "2026-12-09",
+      "from_sha": "e19d150d054046b0df526ebd21ac50d818167626",
+      "to_sha": "c0101e4d732a6dd950a7eddcb428405a01565365",
+      "report": "reports/2026-12-09.md",
+      "headline": "大型差分(183ファイル): ソフトNSFWフィルタが本番ON(For Youでフォロー外のソフトNSFWをNSFW非消費/ラベル無し閲覧者から除去)、SOFT_NSFWをUnder the hoodで作者に開示、広告の同一著者オーガニックフィルタも本番ON、ページRLクリティックが配信スコアに接続(既定OFF)、可視性フィルタ大規模リファクタ(policy-catalog不変=ルール挙動不変)"
     }
   ]
 }
