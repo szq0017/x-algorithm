@@ -3,8 +3,8 @@
   "upstream": "xai-org/x-algorithm",
   "automation_branch": "monitoring",
   "watched_branch": "main",
-  "last_analyzed_sha": "c0101e4d732a6dd950a7eddcb428405a01565365",
-  "last_analyzed_at": "2026-12-09",
+  "last_analyzed_sha": "26cc435747ccf318aa57aba1aa4d0e2960405f91",
+  "last_analyzed_at": "2026-12-10",
   "baseline_report": "reports/2026-07-20-baseline.md",
   "note": "last_analyzed_sha is the commit the most recent report was generated against. The monitoring Routine compares origin/<watched_branch> against this value and, on change, produces a new report then advances this SHA.",
   "history": [
@@ -427,6 +427,13 @@
       "to_sha": "c0101e4d732a6dd950a7eddcb428405a01565365",
       "report": "reports/2026-12-09.md",
       "headline": "大型差分(183ファイル): ソフトNSFWフィルタが本番ON(For Youでフォロー外のソフトNSFWをNSFW非消費/ラベル無し閲覧者から除去)、SOFT_NSFWをUnder the hoodで作者に開示、広告の同一著者オーガニックフィルタも本番ON、ページRLクリティックが配信スコアに接続(既定OFF)、可視性フィルタ大規模リファクタ(policy-catalog不変=ルール挙動不変)"
+    },
+    {
+      "date": "2026-12-10",
+      "from_sha": "c0101e4d732a6dd950a7eddcb428405a01565365",
+      "to_sha": "26cc435747ccf318aa57aba1aa4d0e2960405f91",
+      "report": "reports/2026-12-10.md",
+      "headline": "大型差分(208ファイル): 昨日ONになったソフトNSFWフィルタが1日で既定OFFへ巻き戻し、vm-rankerのコンテンツ重複除去が本番ON(同一投稿/引用/メディアID/MD5の重複候補を1件に絞る)、広告の初回枠ずらし・後続ページ間引きパラメータ新設(既定OFF)、動画カルーセル『表示を減らす』が72h→720h、保護者設定キーワードが10代の通知ミュートに適用、新サーフェスDesTweetDetail(有料限定/信頼できる友達限定を全員ドロップ)、作者アカウント年齢を特徴量に配線(値は未送信)"
     }
   ]
 }
