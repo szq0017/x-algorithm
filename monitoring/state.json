@@ -3,8 +3,8 @@
   "upstream": "xai-org/x-algorithm",
   "automation_branch": "monitoring",
   "watched_branch": "main",
-  "last_analyzed_sha": "26cc435747ccf318aa57aba1aa4d0e2960405f91",
-  "last_analyzed_at": "2026-12-10",
+  "last_analyzed_sha": "0045f531483f4797cfba9f326aa1faec5931761d",
+  "last_analyzed_at": "2026-12-11",
   "baseline_report": "reports/2026-07-20-baseline.md",
   "note": "last_analyzed_sha is the commit the most recent report was generated against. The monitoring Routine compares origin/<watched_branch> against this value and, on change, produces a new report then advances this SHA.",
   "history": [
@@ -434,6 +434,13 @@
       "to_sha": "26cc435747ccf318aa57aba1aa4d0e2960405f91",
       "report": "reports/2026-12-10.md",
       "headline": "大型差分(208ファイル): 昨日ONになったソフトNSFWフィルタが1日で既定OFFへ巻き戻し、vm-rankerのコンテンツ重複除去が本番ON(同一投稿/引用/メディアID/MD5の重複候補を1件に絞る)、広告の初回枠ずらし・後続ページ間引きパラメータ新設(既定OFF)、動画カルーセル『表示を減らす』が72h→720h、保護者設定キーワードが10代の通知ミュートに適用、新サーフェスDesTweetDetail(有料限定/信頼できる友達限定を全員ドロップ)、作者アカウント年齢を特徴量に配線(値は未送信)"
+    },
+    {
+      "date": "2026-12-11",
+      "from_sha": "26cc435747ccf318aa57aba1aa4d0e2960405f91",
+      "to_sha": "0045f531483f4797cfba9f326aa1faec5931761d",
+      "report": "reports/2026-12-11.md",
+      "headline": "小規模差分(28ファイル): 既定値の変更は0件。新規パラメータ1件のみ(RescoreCachedPostsOnExplicitRefresh/既定OFF=手動リフレッシュ時にキャッシュ済み候補を同じ顔ぶれのまま最新エンゲージメントで再採点)、安全ラベルL1キャッシュに『無効化通知が健全な間は長期保持』モードと個別即時破棄APIを新設(既定は従来の10秒TTL)、L1/twemcache/Manhattanの整合性チェッカー新設(観測のみ)、可視性フィルタ検証ハーネスがDesTweetDetail・広告面にも対応(staging限定)、学習データの候補切り捨て件数を計測、GrokにメディアのownershipInfoを配線(利用先なし)"
     }
   ]
 }
