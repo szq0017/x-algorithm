@@ -3,8 +3,8 @@
   "upstream": "xai-org/x-algorithm",
   "automation_branch": "monitoring",
   "watched_branch": "main",
-  "last_analyzed_sha": "613091db2800fe843e3a3957eb3edf44e71215aa",
-  "last_analyzed_at": "2026-12-15",
+  "last_analyzed_sha": "716b683178296a7b109de7c3b16273d7d2ebb040",
+  "last_analyzed_at": "2026-12-16",
   "baseline_report": "reports/2026-07-20-baseline.md",
   "note": "last_analyzed_sha is the commit the most recent report was generated against. The monitoring Routine compares origin/<watched_branch> against this value and, on change, produces a new report then advances this SHA.",
   "history": [
@@ -448,6 +448,13 @@
       "to_sha": "613091db2800fe843e3a3957eb3edf44e71215aa",
       "report": "reports/2026-12-15.md",
       "headline": "大規模差分(99ファイル/+5,844行): 約1か月ぶりにランキング重みの既定値が3件変更。PostVideoWeight 0.0→25.0(休眠していた『見た人が動画を投稿する』ヘッドが起動、正の重みで最大値)、QuoteWeight 5.0→7.0、NotInterestedWeight -55.72→-61.8。採点時の行動履歴長 1024→2048に倍増(学習側も history_seq_len 2046＋『興味なし』履歴の優先保持)。著者単位エンゲージメントカウントを本番クラスタ(Experiment1Fou)へ送信停止し2実験クラスタのみに限定(12/03の供給を実質巻き戻し)。動画のオーバーレイ隠蔽を画像処理で暴く新Grox検査を1%で開始＋カード内動画も検査対象に。投稿ごとの『表示理由(予測ヘッド)』カードを実装(既定OFF)。広告隣接のGROK_SFAスコア判定(既定OFF)。RescoreCachedPostsOnExplicitRefresh→RescoreCachedPostsAlwaysへ改名=常時再採点に拡大(既定OFF)。安全ラベル取得の既定バックエンドをstoreへ切替"
+    },
+    {
+      "date": "2026-12-16",
+      "from_sha": "613091db2800fe843e3a3957eb3edf44e71215aa",
+      "to_sha": "716b683178296a7b109de7c3b16273d7d2ebb040",
+      "report": "reports/2026-12-16.md",
+      "headline": "大型差分(144ファイル、+10,888/-7,859)だがランキング重みの数値変更はゼロ。①新予測ヘッド future_time_5m（閲覧後5分間のX滞在秒数、モデル出力×300秒）を実装＝滞在時間の直接最適化。重み既定0.0で未稼働だが学習側は home_direct_packed_ft5m（loss 0.1＋位置バイアス補正）で稼働中。スコアは候補群平均を引いた相対値。②検索(Search)の可視性フィルタをRust VFに新規実装＝安全レベル4種(Top/Latest/Photo/Video)＋新RPC FilterSearch。セーフサーチ既定ON・未ログインは強制ON、`from:`指定でセーフサーチ/検索ブラックリスト/コピペスパム/スパム判定が全て無効化、Top/画像/動画タブはLatestより厳格、検索専用の著者ラベル5種(EgregiousNsfwは従来「無視」から)を有効化。ホームのルールは無変更。③端末横断の既読管理 hda:1:<端末ID> を新設、48時間保持・6時間毎更新で記録はFS非依存に本番稼働（フィルタ EnableCrossAccountSeenFilter は既定OFF、他アカ最大5件）。EnableCrossPlatformServedIds も新設(既定OFF)。④自動処罰スキップ2件: 招待された返信の判定が最大8世代の祖先まで遡行(既定ON)、認証組織(business/government/organization/affiliate)除外設定を追加(既定は除外なし)。⑤Grox オーバーレイ隠蔽動画検査 1%→5%＋局所しきい値 p99.5>=10.5 と専用プロンプト。⑥動画品質ラベル3種(他社透かし/ほぼ静止画/低解像度)をランカー実験ペイロードへ配線(採点未使用)、安全ラベル旧実装(VF経由GetSafetyLabels・dragonfly・probe)を約5,000行削除"
     }
   ]
 }
