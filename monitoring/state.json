@@ -3,8 +3,8 @@
   "upstream": "xai-org/x-algorithm",
   "automation_branch": "monitoring",
   "watched_branch": "main",
-  "last_analyzed_sha": "716b683178296a7b109de7c3b16273d7d2ebb040",
-  "last_analyzed_at": "2026-12-16",
+  "last_analyzed_sha": "706805eb64838b32149655d53aad106794f71122",
+  "last_analyzed_at": "2026-12-18",
   "baseline_report": "reports/2026-07-20-baseline.md",
   "note": "last_analyzed_sha is the commit the most recent report was generated against. The monitoring Routine compares origin/<watched_branch> against this value and, on change, produces a new report then advances this SHA.",
   "history": [
@@ -455,6 +455,13 @@
       "to_sha": "716b683178296a7b109de7c3b16273d7d2ebb040",
       "report": "reports/2026-12-16.md",
       "headline": "大型差分(144ファイル、+10,888/-7,859)だがランキング重みの数値変更はゼロ。①新予測ヘッド future_time_5m（閲覧後5分間のX滞在秒数、モデル出力×300秒）を実装＝滞在時間の直接最適化。重み既定0.0で未稼働だが学習側は home_direct_packed_ft5m（loss 0.1＋位置バイアス補正）で稼働中。スコアは候補群平均を引いた相対値。②検索(Search)の可視性フィルタをRust VFに新規実装＝安全レベル4種(Top/Latest/Photo/Video)＋新RPC FilterSearch。セーフサーチ既定ON・未ログインは強制ON、`from:`指定でセーフサーチ/検索ブラックリスト/コピペスパム/スパム判定が全て無効化、Top/画像/動画タブはLatestより厳格、検索専用の著者ラベル5種(EgregiousNsfwは従来「無視」から)を有効化。ホームのルールは無変更。③端末横断の既読管理 hda:1:<端末ID> を新設、48時間保持・6時間毎更新で記録はFS非依存に本番稼働（フィルタ EnableCrossAccountSeenFilter は既定OFF、他アカ最大5件）。EnableCrossPlatformServedIds も新設(既定OFF)。④自動処罰スキップ2件: 招待された返信の判定が最大8世代の祖先まで遡行(既定ON)、認証組織(business/government/organization/affiliate)除外設定を追加(既定は除外なし)。⑤Grox オーバーレイ隠蔽動画検査 1%→5%＋局所しきい値 p99.5>=10.5 と専用プロンプト。⑥動画品質ラベル3種(他社透かし/ほぼ静止画/低解像度)をランカー実験ペイロードへ配線(採点未使用)、安全ラベル旧実装(VF経由GetSafetyLabels・dragonfly・probe)を約5,000行削除"
+    },
+    {
+      "date": "2026-12-18",
+      "from_sha": "716b683178296a7b109de7c3b16273d7d2ebb040",
+      "to_sha": "706805eb64838b32149655d53aad106794f71122",
+      "report": "reports/2026-12-18.md",
+      "headline": "滞在時間ヘッド future_time_5m が本番稼働開始(0.0→0.000225)、セッション状態3特徴量(経過時間/スクロール深さ/前回間隔)をモデル入力に追加、post_unexplored 0.015→0.02(+33%)、FOSNRインタースティシャルから13種のエンゲージメント制限が除去、スパム処罰に違反ポリシー種別5種を付与、Groxオーバーレイ検査5%→1%に巻き戻し＋誤検知対策、safety-label-source廃止で安全ラベル基盤の移管完了"
     }
   ]
 }
