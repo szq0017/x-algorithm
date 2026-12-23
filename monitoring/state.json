@@ -3,8 +3,8 @@
   "upstream": "xai-org/x-algorithm",
   "automation_branch": "monitoring",
   "watched_branch": "main",
-  "last_analyzed_sha": "706805eb64838b32149655d53aad106794f71122",
-  "last_analyzed_at": "2026-12-18",
+  "last_analyzed_sha": "7e15606a396122627075f34345461fa9090c8ac2",
+  "last_analyzed_at": "2026-12-23",
   "baseline_report": "reports/2026-07-20-baseline.md",
   "note": "last_analyzed_sha is the commit the most recent report was generated against. The monitoring Routine compares origin/<watched_branch> against this value and, on change, produces a new report then advances this SHA.",
   "history": [
@@ -462,6 +462,13 @@
       "to_sha": "706805eb64838b32149655d53aad106794f71122",
       "report": "reports/2026-12-18.md",
       "headline": "滞在時間ヘッド future_time_5m が本番稼働開始(0.0→0.000225)、セッション状態3特徴量(経過時間/スクロール深さ/前回間隔)をモデル入力に追加、post_unexplored 0.015→0.02(+33%)、FOSNRインタースティシャルから13種のエンゲージメント制限が除去、スパム処罰に違反ポリシー種別5種を付与、Groxオーバーレイ検査5%→1%に巻き戻し＋誤検知対策、safety-label-source廃止で安全ラベル基盤の移管完了"
+    },
+    {
+      "date": "2026-12-23",
+      "from_sha": "706805eb64838b32149655d53aad106794f71122",
+      "to_sha": "7e15606a396122627075f34345461fa9090c8ac2",
+      "report": "reports/2026-12-23.md",
+      "headline": "大型差分(243ファイル, +48,551行)。①広告のユーザー状態別密度制御が既定値に実値が入り有効化(ヘビー層は広告14%減＋最低3投稿間隔、ライト〜中位層は初回広告を5投稿目以降へ後ろ倒し、Premiumは対象外)。②AU/GBのギャンブル拒否閲覧者向けに公認ブックメーカー55社をFor You/おすすめユーザー/プッシュから除外する新フィルタ＋規制用FS置き場を新設。③フォロー内限定の dormant_in_network_* 予測ヘッド6本を新設(重み0で未稼働、読み出し列は通知系の名前のまま=要確認)。④低エンゲージ投稿フィルタの『復帰直後』条件を廃止し新規アカウント＋採点履歴長へ置換(復帰ユーザーの足切りが外れた)。⑤オーバーレイ動画の成人向け検出を1%→100%に全量展開、いいね128件超で成人向け再チェック、返信スパム判定の下限を125k→100kフォロワーへ。⑥引用元のPROMOTES_SHARES伝播(既定オフ)、検索履歴16→32件かつ10日足切り、動画カルーセルの重複除去を3→1階層に強化。⑦safety-label-store を新サービスとして公開、VFのルール定義を単一順序リストへ統合(評価順は同等)し ConversationReply/TweetDetail など新セーフティレベル5種を公開。"
     }
   ]
 }
